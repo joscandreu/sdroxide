@@ -1357,4 +1357,15 @@ pub enum Command {
     /// [`crate::RadioState::pa_enable`]). Ignored by a radio with no such
     /// switch. Appended for the usual reason.
     SetPa(bool),
+
+    /// Start a contact selected by FT8 chase. Chased contacts are refused
+    /// unless the sequencer is free, and do not reset the transmit watchdog.
+    /// Appended because postcard encodes variants by position.
+    DigiChaseQso {
+        from: String,
+        grid: Option<String>,
+        snr: i16,
+        audio_hz: f32,
+        wait_for_cq: bool,
+    },
 }

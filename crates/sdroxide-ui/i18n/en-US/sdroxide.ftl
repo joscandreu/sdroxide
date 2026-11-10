@@ -6910,3 +6910,46 @@ hfdl-feed-sbs-status = { $clients ->
         [one] 1 client
        *[other] { $clients } clients
     } connected · { $n } positions sent
+
+## FT8 chase
+chase-chip = CHASE
+chase-chip-hint = Answer by itself a station that is wanted ({ $need }) once it has been heard in { $heard } periods within { $minutes } min. It only starts when the sequencer is free — never over your own contact, CQ or queue — and the transmit watchdog still applies. STOP QSO or STOP TX switches it off.
+chase-options = Chase options
+chase-label = CHASE
+chase-last = called { $call } (heard { $heard }×)
+chase-next = next { $call } ({ $heard }/{ $need })
+chase-tally = { $eligible } ready · { $building } building · { $busy } busy · { $worked } not needed · { $weak } weak · { $resting } resting · { $excluded } excluded
+chase-tally-hint = Stations heard within the window. Ready: would be called now. Building: not yet heard in enough periods. Busy: heard enough, but working someone else. Not needed: already in the log, or not new in the way chase is set to want. Weak: under the minimum signal. Resting: chased lately without a contact. Excluded: on the never-answer list, a directed CQ that is not for you, or not DX.
+chase-window-title = FT8 Chase
+chase-window-intro = Chase answers a station that is not in your log yet, once it has been decoded steadily, the way you would by double-clicking it. Switch it on with the CHASE button beside CALL CQ. These options are kept; whether chase is on is not.
+chase-need = Chase
+chase-need-hint = Which stations are wanted, judged against your logbook. A station already worked on this band is never chased.
+chase-need-not-on-band = Not worked on this band
+chase-need-new-call = New callsign
+chase-need-new-grid = New grid
+chase-need-new-dxcc-band = New DXCC on this band
+chase-need-new-dxcc = New DXCC
+chase-answer = Answer
+chase-answer-hint = Which of their messages is answered. Sign-off calls them as they send RR73 or 73 to somebody else (tail-ending). Any message also calls a station mid-contact, but holds silently until they are free.
+chase-answer-cq = CQ only
+chase-answer-cq-signoff = CQ or sign-off
+chase-answer-any = Any message
+chase-heard = Heard in
+chase-heard-hint = How many different periods the station must have been decoded in before it is called. 1 calls on first sight.
+chase-heard-within = periods within
+chase-min-snr = Minimum signal
+chase-any-signal = any
+chase-min-snr-hint = Leave alone stations weaker than this. Drag to the bottom for any signal.
+chase-dx-only = Other continents only
+chase-dx-only-hint = Only chase stations on a different continent from yours.
+chase-order = Who goes first
+chase-order-needed = Rarest
+chase-order-strongest = Strongest
+chase-order-farthest = Farthest
+chase-retry = Rest after a try
+chase-retry-hint = Once a chased station has been called, leave it alone on this band for this long if the contact does not complete. 0 lets it be called again straight away.
+chase-watch = Watch list
+chase-watch-hint = Callsigns, or prefixes ending in *, always worth chasing whatever is wanted above — though never as a dupe on this band. Separate with commas or spaces.
+chase-ignore = Never answer
+chase-ignore-hint = Callsigns, or prefixes ending in *, chase never calls. Separate with commas or spaces. You can still answer them by hand.
+chase-safety-note = Chase transmits without you pressing anything. Stay at the station while it is on: the watchdog stops it after the configured minutes without a reply, and so does STOP.
