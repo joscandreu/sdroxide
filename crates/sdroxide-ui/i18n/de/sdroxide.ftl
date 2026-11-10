@@ -6649,3 +6649,46 @@ hfdl-feed-sbs-status = { $clients ->
         [one] { $clients } Client verbunden
        *[other] { $clients } Clients verbunden
     } · { $n } Positionen gesendet
+
+## FT8 chase
+chase-chip = JAGEN
+chase-chip-hint = Ruft eine gesuchte Station ({ $need }) selbständig an, sobald sie in { $heard } Perioden innerhalb von { $minutes } min gehört wurde. Startet nur, wenn der Sequenzer frei ist — nie über ein eigenes QSO, einen CQ-Lauf oder die Warteschlange — und der Sende-Watchdog gilt weiterhin. QSO STOPPEN oder SENDEN STOPPEN schaltet es aus.
+chase-options = Jagd-Optionen
+chase-label = JAGD
+chase-last = { $call } angerufen ({ $heard }× gehört)
+chase-next = als Nächstes { $call } ({ $heard }/{ $need })
+chase-tally = { $eligible } bereit · { $building } im Aufbau · { $busy } beschäftigt · { $worked } nicht gesucht · { $weak } schwach · { $resting } pausiert · { $excluded } ausgeschlossen
+chase-tally-hint = Stationen, die im Zeitfenster gehört wurden. Bereit: würde jetzt angerufen. Im Aufbau: noch nicht in genug Perioden gehört. Beschäftigt: oft genug gehört, aber im QSO mit jemand anderem. Nicht gesucht: schon im Log oder nicht neu in der gewünschten Weise. Schwach: unter dem Mindestsignal. Pausiert: kürzlich ohne Verbindung gejagt. Ausgeschlossen: auf der Nie-antworten-Liste, ein gerichteter CQ, der nicht Ihnen gilt, oder kein DX.
+chase-window-title = FT8-Jagd
+chase-window-intro = Die Jagd antwortet einer Station, die noch nicht im Log steht, sobald sie beständig dekodiert wurde — so, wie Sie es mit einem Doppelklick täten. Eingeschaltet wird sie mit der Taste JAGEN neben CQ RUFEN. Diese Optionen bleiben gespeichert; ob die Jagd eingeschaltet ist, nicht.
+chase-need = Jagen
+chase-need-hint = Welche Stationen gesucht sind, gemessen an Ihrem Logbuch. Eine auf diesem Band schon gearbeitete Station wird nie gejagt.
+chase-need-not-on-band = Auf diesem Band nicht gearbeitet
+chase-need-new-call = Neues Rufzeichen
+chase-need-new-grid = Neuer Locator
+chase-need-new-dxcc-band = Neues DXCC auf diesem Band
+chase-need-new-dxcc = Neues DXCC
+chase-answer = Antworten auf
+chase-answer-hint = Auf welche ihrer Nachrichten geantwortet wird. Mit Abmeldung werden sie angerufen, sobald sie RR73 oder 73 an jemand anderen senden (Tail-Ending). Jede Nachricht nimmt auch eine Station mitten im QSO, wartet aber still, bis sie frei ist.
+chase-answer-cq = Nur CQ
+chase-answer-cq-signoff = CQ oder Abmeldung
+chase-answer-any = Jede Nachricht
+chase-heard = Gehört in
+chase-heard-hint = In wie vielen verschiedenen Perioden die Station dekodiert sein muss, bevor sie angerufen wird. 1 ruft beim ersten Hören.
+chase-heard-within = Perioden innerhalb von
+chase-min-snr = Mindestsignal
+chase-any-signal = beliebig
+chase-min-snr-hint = Stationen, die schwächer sind, werden ignoriert. Ganz nach unten ziehen für jedes Signal.
+chase-dx-only = Nur andere Kontinente
+chase-dx-only-hint = Nur Stationen auf einem anderen Kontinent als Ihrem jagen.
+chase-order = Wer zuerst
+chase-order-needed = Seltenste
+chase-order-strongest = Stärkste
+chase-order-farthest = Entfernteste
+chase-retry = Pause nach einem Versuch
+chase-retry-hint = Wurde eine gejagte Station angerufen und kam das QSO nicht zustande, bleibt sie auf diesem Band so lange in Ruhe. 0 erlaubt einen sofortigen neuen Anruf.
+chase-watch = Beobachtungsliste
+chase-watch-hint = Rufzeichen oder auf * endende Präfixe, die unabhängig von der Auswahl oben immer gejagt werden — aber nie als Duplikat auf diesem Band. Mit Kommas oder Leerzeichen trennen.
+chase-ignore = Nie antworten
+chase-ignore-hint = Rufzeichen oder auf * endende Präfixe, die die Jagd nie anruft. Mit Kommas oder Leerzeichen trennen. Von Hand können Sie sie weiterhin beantworten.
+chase-safety-note = Die Jagd sendet, ohne dass Sie etwas drücken. Bleiben Sie an der Station, solange sie läuft: der Watchdog stoppt sie nach den eingestellten Minuten ohne Antwort, und STOPPEN ebenso.

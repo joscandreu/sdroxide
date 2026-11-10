@@ -6156,3 +6156,46 @@ hfdl-feed-sbs-status = { $clients ->
         [one] { $clients } client verbonden
        *[other] { $clients } clients verbonden
     } · { $n } posities verzonden
+
+## FT8 chase
+chase-chip = JAGEN
+chase-chip-hint = Beantwoordt zelf een gezocht station ({ $need }) zodra het in { $heard } perioden binnen { $minutes } min gehoord is. Start alleen als de sequencer vrij is — nooit over je eigen QSO, CQ-roep of wachtrij heen — en de zend-watchdog blijft gelden. QSO STOPPEN of ZENDEN STOPPEN schakelt het uit.
+chase-options = Jachtopties
+chase-label = JACHT
+chase-last = { $call } geroepen ({ $heard }× gehoord)
+chase-next = volgende { $call } ({ $heard }/{ $need })
+chase-tally = { $eligible } klaar · { $building } in opbouw · { $busy } bezig · { $worked } niet gezocht · { $weak } zwak · { $resting } in rust · { $excluded } uitgesloten
+chase-tally-hint = Stations die binnen het venster gehoord zijn. Klaar: zou nu geroepen worden. In opbouw: nog niet in genoeg perioden gehoord. Bezig: vaak genoeg gehoord, maar in QSO met iemand anders. Niet gezocht: al in het log, of niet nieuw op de gewenste manier. Zwak: onder het minimale signaal. In rust: onlangs zonder verbinding gejaagd. Uitgesloten: op de nooit-beantwoorden-lijst, een gerichte CQ die niet voor jou is, of geen DX.
+chase-window-title = FT8-jacht
+chase-window-intro = De jacht beantwoordt een station dat nog niet in je log staat, zodra het gestaag gedecodeerd is, zoals je met een dubbelklik zou doen. Zet hem aan met de knop JAGEN naast CQ ROEPEN. Deze opties worden bewaard; of de jacht aan staat niet.
+chase-need = Jagen op
+chase-need-hint = Welke stations gezocht zijn, beoordeeld aan de hand van je logboek. Een station dat op deze band al gewerkt is, wordt nooit gejaagd.
+chase-need-not-on-band = Niet gewerkt op deze band
+chase-need-new-call = Nieuwe roepletters
+chase-need-new-grid = Nieuw locatievak
+chase-need-new-dxcc-band = Nieuw DXCC op deze band
+chase-need-new-dxcc = Nieuw DXCC
+chase-answer = Antwoorden op
+chase-answer-hint = Op welke van hun berichten geantwoord wordt. Met afmelding worden ze geroepen zodra ze RR73 of 73 naar iemand anders sturen (tail-ending). Elk bericht neemt ook een station midden in een QSO, maar wacht stil tot het vrij is.
+chase-answer-cq = Alleen CQ
+chase-answer-cq-signoff = CQ of afmelding
+chase-answer-any = Elk bericht
+chase-heard = Gehoord in
+chase-heard-hint = In hoeveel verschillende perioden het station gedecodeerd moet zijn voordat het geroepen wordt. 1 roept bij de eerste keer.
+chase-heard-within = perioden binnen
+chase-min-snr = Minimaal signaal
+chase-any-signal = elk
+chase-min-snr-hint = Laat stations die zwakker zijn met rust. Sleep helemaal naar beneden voor elk signaal.
+chase-dx-only = Alleen andere continenten
+chase-dx-only-hint = Alleen stations op een ander continent dan het jouwe jagen.
+chase-order = Wie eerst
+chase-order-needed = Zeldzaamste
+chase-order-strongest = Sterkste
+chase-order-farthest = Verste
+chase-retry = Rust na een poging
+chase-retry-hint = Is een gejaagd station geroepen en komt de verbinding niet tot stand, dan wordt het op deze band zo lang met rust gelaten. 0 laat het meteen opnieuw roepen.
+chase-watch = Volglijst
+chase-watch-hint = Roepletters, of prefixen die op * eindigen, die altijd de moeite van jagen waard zijn, wat hierboven ook gezocht wordt — maar nooit als dubbel op deze band. Scheiden met komma's of spaties.
+chase-ignore = Nooit beantwoorden
+chase-ignore-hint = Roepletters, of prefixen die op * eindigen, die de jacht nooit roept. Scheiden met komma's of spaties. Met de hand kun je ze nog steeds beantwoorden.
+chase-safety-note = De jacht zendt zonder dat je iets indrukt. Blijf bij het station zolang hij aan staat: de watchdog stopt hem na het ingestelde aantal minuten zonder antwoord, en STOPPEN ook.

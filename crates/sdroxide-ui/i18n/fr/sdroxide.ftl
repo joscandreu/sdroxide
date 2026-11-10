@@ -6163,3 +6163,46 @@ hfdl-feed-sbs-status = { $clients ->
         [one] { $clients } client connecté
        *[other] { $clients } clients connectés
     } · { $n } positions envoyées
+
+## FT8 chase
+chase-chip = CHASSE
+chase-chip-hint = Répond seul à une station recherchée ({ $need }) dès qu'elle a été entendue dans { $heard } périodes en { $minutes } min. Ne démarre que lorsque le séquenceur est libre — jamais par-dessus votre propre QSO, votre appel CQ ou la file — et le chien de garde d'émission s'applique toujours. ARRÊT QSO ou ARRÊT TX la désactive.
+chase-options = Options de chasse
+chase-label = CHASSE
+chase-last = { $call } appelé (entendu { $heard }×)
+chase-next = ensuite { $call } ({ $heard }/{ $need })
+chase-tally = { $eligible } prêtes · { $building } en cours · { $busy } occupées · { $worked } non recherchées · { $weak } faibles · { $resting } en pause · { $excluded } exclues
+chase-tally-hint = Stations entendues dans la fenêtre. Prêtes : seraient appelées maintenant. En cours : pas encore entendues dans assez de périodes. Occupées : assez entendues, mais en QSO avec quelqu'un d'autre. Non recherchées : déjà dans le journal, ou pas nouvelles au sens voulu. Faibles : sous le signal minimal. En pause : chassées récemment sans contact. Exclues : sur la liste à ne jamais répondre, un CQ dirigé qui ne vous concerne pas, ou pas DX.
+chase-window-title = Chasse FT8
+chase-window-intro = La chasse répond à une station qui n'est pas encore dans votre journal, dès qu'elle a été décodée de façon régulière, comme vous le feriez d'un double-clic. Activez-la avec le bouton CHASSE à côté d'APPEL CQ. Ces options sont conservées ; l'état activé de la chasse ne l'est pas.
+chase-need = Chasser
+chase-need-hint = Quelles stations sont recherchées, d'après votre journal. Une station déjà contactée sur cette bande n'est jamais chassée.
+chase-need-not-on-band = Pas contactée sur cette bande
+chase-need-new-call = Nouvel indicatif
+chase-need-new-grid = Nouveau carré
+chase-need-new-dxcc-band = Nouveau DXCC sur cette bande
+chase-need-new-dxcc = Nouveau DXCC
+chase-answer = Répondre à
+chase-answer-hint = Auxquels de leurs messages on répond. Avec fin de QSO, on les appelle dès qu'ils envoient RR73 ou 73 à quelqu'un d'autre (tail-ending). Tout message prend aussi une station en plein QSO, mais attend en silence qu'elle soit libre.
+chase-answer-cq = CQ seulement
+chase-answer-cq-signoff = CQ ou fin de QSO
+chase-answer-any = Tout message
+chase-heard = Entendue dans
+chase-heard-hint = Dans combien de périodes différentes la station doit avoir été décodée avant d'être appelée. 1 appelle dès la première fois.
+chase-heard-within = périodes en
+chase-min-snr = Signal minimal
+chase-any-signal = tous
+chase-min-snr-hint = Ignore les stations plus faibles que ceci. Tirez tout en bas pour accepter tout signal.
+chase-dx-only = Autres continents seulement
+chase-dx-only-hint = Ne chasser que les stations d'un autre continent que le vôtre.
+chase-order = Qui passe en premier
+chase-order-needed = La plus rare
+chase-order-strongest = La plus forte
+chase-order-farthest = La plus lointaine
+chase-retry = Pause après un essai
+chase-retry-hint = Une fois une station chassée appelée, si le contact n'aboutit pas, elle est laissée tranquille sur cette bande pendant cette durée. 0 permet de la rappeler aussitôt.
+chase-watch = Liste de surveillance
+chase-watch-hint = Indicatifs, ou préfixes terminés par *, toujours dignes d'être chassés quel que soit le choix ci-dessus — mais jamais en doublon sur cette bande. Séparez-les par des virgules ou des espaces.
+chase-ignore = Ne jamais répondre
+chase-ignore-hint = Indicatifs, ou préfixes terminés par *, que la chasse n'appelle jamais. Séparez-les par des virgules ou des espaces. Vous pouvez toujours leur répondre à la main.
+chase-safety-note = La chasse émet sans que vous appuyiez sur quoi que ce soit. Restez à la station tant qu'elle est active : le chien de garde l'arrête après le nombre de minutes réglé sans réponse, et ARRÊT aussi.

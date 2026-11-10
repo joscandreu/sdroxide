@@ -6104,3 +6104,46 @@ hfdl-feed-sbs-lan-hint = オフ：このコンピューター上のプログラ�
 hfdl-feed-sbs-status = { $clients ->
        *[other] { $clients } 件の接続 · 位置 { $n } 件を送信済み
     }
+
+## FT8 chase
+chase-chip = 追跡
+chase-chip-hint = 求める局（{ $need }）が { $minutes } 分以内に { $heard } 周期で受信されたら、自動で応答します。シーケンサーが空いているときだけ始まり、自分の QSO、CQ、キューの上に重ねることはありません。送信のウォッチドッグも引き続き有効です。QSO を停止 または 送信を停止 でオフになります。
+chase-options = 追跡のオプション
+chase-label = 追跡
+chase-last = { $call } を呼び出し（{ $heard } 回受信）
+chase-next = 次は { $call }（{ $heard }/{ $need }）
+chase-tally = 準備完了 { $eligible } · 蓄積中 { $building } · 交信中 { $busy } · 不要 { $worked } · 弱い { $weak } · 休止中 { $resting } · 除外 { $excluded }
+chase-tally-hint = 時間枠内に受信した局です。準備完了: 今すぐ呼び出されます。蓄積中: まだ十分な周期で受信されていません。交信中: 十分に受信されたが、別の局と交信中です。不要: すでにログにあるか、求める意味で新しくありません。弱い: 最小信号未満です。休止中: 最近追跡したが交信が成立しませんでした。除外: 応答しないリストにある、自分宛てでない指定 CQ、または DX ではありません。
+chase-window-title = FT8 追跡
+chase-window-intro = 追跡は、まだログにない局が安定してデコードされたら、ダブルクリックしたときと同じように応答します。CQ を呼ぶ の隣の 追跡 ボタンでオンにします。これらのオプションは保存されますが、追跡がオンかどうかは保存されません。
+chase-need = 追跡対象
+chase-need-hint = ログブックに照らして、どの局を求めるか。このバンドで交信済みの局は決して追跡しません。
+chase-need-not-on-band = このバンドで未交信
+chase-need-new-call = 新しいコールサイン
+chase-need-new-grid = 新しいグリッド
+chase-need-new-dxcc-band = このバンドで新しい DXCC
+chase-need-new-dxcc = 新しい DXCC
+chase-answer = 応答する対象
+chase-answer-hint = 相手のどのメッセージに応答するか。終了も含める場合、別の局に RR73 や 73 を送った瞬間に呼び出します（テールエンド）。すべてのメッセージ では交信途中の局も対象にしますが、空くまで黙って待ちます。
+chase-answer-cq = CQ のみ
+chase-answer-cq-signoff = CQ または終了
+chase-answer-any = すべてのメッセージ
+chase-heard = 受信した周期数
+chase-heard-hint = 呼び出す前に、その局が何種類の周期でデコードされている必要があるか。1 なら初回で呼び出します。
+chase-heard-within = 周期、期間:
+chase-min-snr = 最小信号
+chase-any-signal = 制限なし
+chase-min-snr-hint = これより弱い局は対象にしません。いちばん下までドラッグすると、どの信号でも対象になります。
+chase-dx-only = 他の大陸のみ
+chase-dx-only-hint = 自分と異なる大陸の局だけを追跡します。
+chase-order = 優先順位
+chase-order-needed = 珍しい順
+chase-order-strongest = 強い順
+chase-order-farthest = 遠い順
+chase-retry = 試行後の休止
+chase-retry-hint = 追跡で呼び出した局と交信が成立しなかった場合、このバンドではこの時間その局をそっとしておきます。0 ならすぐにまた呼び出せます。
+chase-watch = 注目リスト
+chase-watch-hint = 上の設定にかかわらず常に追跡する価値のあるコールサイン、または * で終わるプリフィックス。ただし、このバンドでの重複は対象外です。カンマか空白で区切ります。
+chase-ignore = 応答しない
+chase-ignore-hint = 追跡が決して呼び出さないコールサイン、または * で終わるプリフィックス。カンマか空白で区切ります。手動では引き続き応答できます。
+chase-safety-note = 追跡は、何も押さなくても送信します。オンの間は局のそばにいてください。設定した分数のあいだ応答がなければウォッチドッグが停止し、停止 ボタンでも止まります。

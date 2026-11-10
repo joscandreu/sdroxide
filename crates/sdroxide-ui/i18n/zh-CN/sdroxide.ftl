@@ -6089,3 +6089,46 @@ hfdl-feed-sbs-lan-hint = 关闭：只有本机上的程序可以连接。开启�
 hfdl-feed-sbs-status = { $clients ->
        *[other] 已连接 { $clients } 个客户端 · 已发送 { $n } 个位置
     }
+
+## FT8 chase
+chase-chip = 追踪
+chase-chip-hint = 当需要的电台（{ $need }）在 { $minutes } 分钟内于 { $heard } 个时段被听到后，自动应答它。只在序列器空闲时启动——绝不压在您自己的通联、CQ 或队列之上——发射看门狗仍然有效。停止通联 或 停止发射 会将其关闭。
+chase-options = 追踪选项
+chase-label = 追踪
+chase-last = 已呼叫 { $call }（听到 { $heard } 次）
+chase-next = 下一个 { $call }（{ $heard }/{ $need }）
+chase-tally = 就绪 { $eligible } · 累积中 { $building } · 忙碌 { $busy } · 不需要 { $worked } · 太弱 { $weak } · 暂停 { $resting } · 排除 { $excluded }
+chase-tally-hint = 在时间窗口内听到的电台。就绪：现在就会被呼叫。累积中：尚未在足够多的时段中听到。忙碌：已听到足够次数，但正在与其他电台通联。不需要：已在日志中，或不符合所选的“新”条件。太弱：低于最小信号。暂停：最近追踪过但未成功通联。排除：在永不应答列表中、不是给您的定向 CQ，或不是 DX。
+chase-window-title = FT8 追踪
+chase-window-intro = 追踪会在一个尚未进入您日志的电台被稳定解码后应答它，就像您双击它一样。用 呼叫 CQ 旁边的 追踪 按钮开启。这些选项会被保存；追踪是否开启则不会。
+chase-need = 追踪对象
+chase-need-hint = 根据您的日志判断需要哪些电台。已在本波段通联过的电台永远不会被追踪。
+chase-need-not-on-band = 本波段未通联
+chase-need-new-call = 新呼号
+chase-need-new-grid = 新网格
+chase-need-new-dxcc-band = 本波段新的 DXCC
+chase-need-new-dxcc = 新的 DXCC
+chase-answer = 应答
+chase-answer-hint = 应答对方的哪些消息。选择含结束时，对方一向其他电台发送 RR73 或 73 就立即呼叫（接尾）。任何消息 也会选取正在通联中的电台，但会静默等待，直到其空闲。
+chase-answer-cq = 仅 CQ
+chase-answer-cq-signoff = CQ 或结束
+chase-answer-any = 任何消息
+chase-heard = 听到的时段数
+chase-heard-hint = 在呼叫之前，该电台必须在多少个不同时段被解码。1 表示首次听到即呼叫。
+chase-heard-within = 个，时间窗口
+chase-min-snr = 最小信号
+chase-any-signal = 不限
+chase-min-snr-hint = 不理会比此更弱的电台。拖到最底表示任何信号。
+chase-dx-only = 仅其他大洲
+chase-dx-only-hint = 只追踪与您不在同一大洲的电台。
+chase-order = 优先顺序
+chase-order-needed = 最稀有
+chase-order-strongest = 最强
+chase-order-farthest = 最远
+chase-retry = 尝试后暂停
+chase-retry-hint = 追踪呼叫过的电台如果未完成通联，在本波段将在这段时间内不再理会它。0 表示可以立即再次呼叫。
+chase-watch = 关注列表
+chase-watch-hint = 无论上面选择了什么，都始终值得追踪的呼号或以 * 结尾的前缀——但在本波段重复的除外。用逗号或空格分隔。
+chase-ignore = 永不应答
+chase-ignore-hint = 追踪永远不会呼叫的呼号或以 * 结尾的前缀。用逗号或空格分隔。您仍可手动应答它们。
+chase-safety-note = 追踪会在您不按任何按钮的情况下发射。开启期间请留在电台旁：若在设定的分钟数内无人应答，看门狗会停止它，按 停止 也会停止。

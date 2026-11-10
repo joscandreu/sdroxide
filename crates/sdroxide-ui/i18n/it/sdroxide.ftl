@@ -6166,3 +6166,46 @@ hfdl-feed-sbs-status = { $clients ->
         [one] { $clients } client connesso
        *[other] { $clients } client connessi
     } · { $n } posizioni inviate
+
+## FT8 chase
+chase-chip = CACCIA
+chase-chip-hint = Risponde da sola a una stazione cercata ({ $need }) appena è stata ascoltata in { $heard } periodi entro { $minutes } min. Parte solo quando il sequencer è libero — mai sopra il tuo QSO, la tua chiamata CQ o la coda — e la sorveglianza TX resta valida. FERMA QSO o FERMA TX la disattivano.
+chase-options = Opzioni della caccia
+chase-label = CACCIA
+chase-last = chiamato { $call } (ascoltato { $heard }×)
+chase-next = prossimo { $call } ({ $heard }/{ $need })
+chase-tally = { $eligible } pronte · { $building } in accumulo · { $busy } occupate · { $worked } non cercate · { $weak } deboli · { $resting } in pausa · { $excluded } escluse
+chase-tally-hint = Stazioni ascoltate nella finestra. Pronte: verrebbero chiamate ora. In accumulo: non ancora ascoltate in abbastanza periodi. Occupate: ascoltate abbastanza, ma in QSO con qualcun altro. Non cercate: già nel log, o non nuove nel modo scelto. Deboli: sotto il segnale minimo. In pausa: cacciate di recente senza contatto. Escluse: nella lista da non rispondere mai, un CQ diretto non rivolto a te, o non DX.
+chase-window-title = Caccia FT8
+chase-window-intro = La caccia risponde a una stazione non ancora nel tuo log, appena è stata decodificata con costanza, come faresti con un doppio clic. Attivala con il pulsante CACCIA accanto a CHIAMA CQ. Queste opzioni vengono salvate; lo stato attivo della caccia no.
+chase-need = Caccia
+chase-need-hint = Quali stazioni sono cercate, in base al tuo logbook. Una stazione già collegata su questa banda non viene mai cacciata.
+chase-need-not-on-band = Non collegata su questa banda
+chase-need-new-call = Nuovo nominativo
+chase-need-new-grid = Nuovo locatore
+chase-need-new-dxcc-band = Nuovo DXCC su questa banda
+chase-need-new-dxcc = Nuovo DXCC
+chase-answer = Rispondi a
+chase-answer-hint = A quali dei loro messaggi si risponde. Con chiusura li si chiama appena inviano RR73 o 73 a qualcun altro (tail-ending). Qualsiasi messaggio prende anche una stazione a metà QSO, ma attende in silenzio finché è libera.
+chase-answer-cq = Solo CQ
+chase-answer-cq-signoff = CQ o chiusura
+chase-answer-any = Qualsiasi messaggio
+chase-heard = Ascoltata in
+chase-heard-hint = In quanti periodi diversi la stazione deve essere stata decodificata prima di chiamarla. 1 chiama al primo ascolto.
+chase-heard-within = periodi entro
+chase-min-snr = Segnale minimo
+chase-any-signal = qualsiasi
+chase-min-snr-hint = Ignora le stazioni più deboli di così. Trascina fino in fondo per qualsiasi segnale.
+chase-dx-only = Solo altri continenti
+chase-dx-only-hint = Caccia solo stazioni di un continente diverso dal tuo.
+chase-order = Chi va per primo
+chase-order-needed = La più rara
+chase-order-strongest = La più forte
+chase-order-farthest = La più lontana
+chase-retry = Pausa dopo un tentativo
+chase-retry-hint = Una volta chiamata una stazione cacciata, se il contatto non si completa viene lasciata stare su questa banda per questo tempo. 0 permette di richiamarla subito.
+chase-watch = Lista di osservazione
+chase-watch-hint = Nominativi, o prefissi che finiscono con *, sempre da cacciare qualunque sia la scelta sopra — ma mai come doppio su questa banda. Separali con virgole o spazi.
+chase-ignore = Non rispondere mai
+chase-ignore-hint = Nominativi, o prefissi che finiscono con *, che la caccia non chiama mai. Separali con virgole o spazi. Puoi comunque rispondere loro a mano.
+chase-safety-note = La caccia trasmette senza che tu prema nulla. Resta alla stazione mentre è attiva: la sorveglianza la ferma dopo i minuti impostati senza risposta, e così anche FERMA.

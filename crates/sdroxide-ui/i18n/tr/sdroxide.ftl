@@ -6147,3 +6147,46 @@ hfdl-feed-sbs-lan-hint = Kapalı: yalnızca bu bilgisayardaki programlar bağlan
 hfdl-feed-sbs-status = { $clients ->
        *[other] { $clients } istemci bağlı
     } · { $n } konum gönderildi
+
+## FT8 chase
+chase-chip = AV
+chase-chip-hint = Aranan bir istasyon ({ $need }) { $minutes } dk içinde { $heard } periyotta duyulduğunda ona kendiliğinden yanıt verir. Yalnızca sıralayıcı boştayken başlar — asla kendi QSO'nuzun, CQ çağrınızın ya da kuyruğun üzerine değil — ve yayın bekçisi geçerli olmaya devam eder. QSO'YU DURDUR ya da YAYINI DURDUR onu kapatır.
+chase-options = Av seçenekleri
+chase-label = AV
+chase-last = { $call } çağrıldı ({ $heard }× duyuldu)
+chase-next = sıradaki { $call } ({ $heard }/{ $need })
+chase-tally = { $eligible } hazır · { $building } birikiyor · { $busy } meşgul · { $worked } gerekmiyor · { $weak } zayıf · { $resting } beklemede · { $excluded } hariç
+chase-tally-hint = Pencere içinde duyulan istasyonlar. Hazır: şimdi çağrılırdı. Birikiyor: henüz yeterli periyotta duyulmadı. Meşgul: yeterince duyuldu ama başkasıyla çalışıyor. Gerekmiyor: zaten günlükte ya da istenen anlamda yeni değil. Zayıf: en düşük sinyalin altında. Beklemede: yakın zamanda bağlantısız avlandı. Hariç: asla yanıtlama listesinde, size yönelik olmayan yönlendirilmiş bir CQ ya da DX değil.
+chase-window-title = FT8 avı
+chase-window-intro = Av, henüz günlüğünüzde olmayan bir istasyona, düzenli olarak çözüldüğü anda, çift tıklamayla yapacağınız gibi yanıt verir. CQ ÇAĞIR'ın yanındaki AV düğmesiyle açın. Bu seçenekler saklanır; avın açık olup olmadığı saklanmaz.
+chase-need = Avlanacak
+chase-need-hint = Günlüğünüze göre hangi istasyonların arandığı. Bu bantta zaten çalışılmış bir istasyon asla avlanmaz.
+chase-need-not-on-band = Bu bantta çalışılmamış
+chase-need-new-call = Yeni çağrı işareti
+chase-need-new-grid = Yeni lokatör
+chase-need-new-dxcc-band = Bu bantta yeni DXCC
+chase-need-new-dxcc = Yeni DXCC
+chase-answer = Yanıtlanacak
+chase-answer-hint = Hangi iletilerine yanıt verildiği. Kapanışla, başkasına RR73 ya da 73 gönderdikleri anda çağrılırlar (tail-ending). Herhangi bir ileti QSO ortasındaki bir istasyonu da alır, ama boşalana kadar sessizce bekler.
+chase-answer-cq = Yalnızca CQ
+chase-answer-cq-signoff = CQ ya da kapanış
+chase-answer-any = Herhangi bir ileti
+chase-heard = Duyulma
+chase-heard-hint = İstasyon çağrılmadan önce kaç farklı periyotta çözülmüş olması gerektiği. 1 ilk duyuşta çağırır.
+chase-heard-within = periyot, şu süre içinde:
+chase-min-snr = En düşük sinyal
+chase-any-signal = herhangi
+chase-min-snr-hint = Bundan zayıf istasyonlara dokunmaz. Herhangi bir sinyal için en alta sürükleyin.
+chase-dx-only = Yalnızca diğer kıtalar
+chase-dx-only-hint = Yalnızca sizinkinden farklı bir kıtadaki istasyonları avlar.
+chase-order = Önce kim
+chase-order-needed = En nadir
+chase-order-strongest = En güçlü
+chase-order-farthest = En uzak
+chase-retry = Denemeden sonra bekleme
+chase-retry-hint = Avlanan bir istasyon çağrıldıktan sonra bağlantı tamamlanmazsa, bu bantta bu süre boyunca rahat bırakılır. 0 hemen yeniden çağrılmasına izin verir.
+chase-watch = İzleme listesi
+chase-watch-hint = Yukarıda ne aranırsa aransın her zaman avlanmaya değer çağrı işaretleri ya da * ile biten önekler — ama bu bantta asla kopya olarak değil. Virgül ya da boşlukla ayırın.
+chase-ignore = Asla yanıtlama
+chase-ignore-hint = Avın asla çağırmadığı çağrı işaretleri ya da * ile biten önekler. Virgül ya da boşlukla ayırın. Elle yine de yanıt verebilirsiniz.
+chase-safety-note = Av, siz hiçbir şeye basmadan yayın yapar. Açıkken istasyonun başında kalın: bekçi, ayarlanan dakika boyunca yanıt gelmezse onu durdurur, DURDUR da durdurur.
