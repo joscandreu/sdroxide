@@ -1303,6 +1303,17 @@ pub enum Command {
     /// Ask which recordings the station has. A question, answered once with a
     /// [`crate::RecordingListing`] — the files live where the engine runs, which
     /// for a browser is not where the window is.
+    /// * It is **refused unless the sequencer is free** — idle, or a finished
+    ///   contact only waiting out its re-send window — and nothing is queued.
+    ///   The operator's own contact, CQ run or queue is never interrupted, and
+    ///   two screens chasing at once cannot pull the sequencer between them.
+    /// * It is **not an operator action**. A hand-started contact takes the
+    ///   transmit watchdog down; a chased one must not, or an unattended
+    ///   station chasing into a band nobody answers would never be stopped.
+    ///   It is refused outright while the watchdog is up.
+    /// * A station that **called us** (`caller`) may also take the place of a
+    ///   chased contact that station has not answered yet — never of the
+    ///   operator's own, nor of a chased one already under way.
     ///
     /// Appended last, for the usual reason.
     ListRecordings,
@@ -1367,5 +1378,7 @@ pub enum Command {
         snr: i16,
         audio_hz: f32,
         wait_for_cq: bool,
+        /// They called us: see above.
+        caller: bool,
     },
 }
