@@ -717,9 +717,16 @@ impl Chaser {
                     && !chase_list_matches(&s.ignore, call)
                     && !Self::in_other_contest(h, ctx)
                     && !Self::resting_in(&self.skipped, call, s, ctx)
-                    && (is_report(d) || !Self::resting_in(&self.tried, call, s, ctx))
             })
             .map(|(call, h)| (call, h, self.novelty(call, h.grid.as_deref(), s, log, ctx)))
+            // A report sent to us says the station is answering a call of ours,
+            // so it is taken up whatever rest we put it on — unless the contact
+            // is already in the log. Then it is a station that missed our
+            // RR73 and keeps repeating itself, and starting the exchange over
+            // would answer it for as long as it goes on.
+            .filter(|(call, h, n)| {
+                (is_report(&h.last) && !n.dupe) || !Self::resting_in(&self.tried, call, s, ctx)
+            })
             .max_by_key(|(call, h, n)| {
                 (
                     !n.dupe,
@@ -1108,6 +1115,19 @@ mod tests {
         assert_eq!(ch.pick_caller(&s, &log, &ctx(0), None), None);
         let s = ChaseSettings { retry_after_min: 0, ..Default::default() };
         assert!(ch.pick_caller(&s, &log, &ctx(0), None).is_some());
+    }
+
+    #[test]
+    fn a_report_beats_the_rest_but_not_a_contact_already_logged() {
+        let s = ChaseSettings::default(); // 30 min rest
+        let mut ch = Chaser::new();
+        hear(&mut ch, "EA4ABC W9XYZ -10", -10, &[0]);
+        ch.mark_tried("W9XYZ", "20m", -60);
+        // We called them and they answered with a report: carry on.
+        assert!(ch.pick_caller(&s, &LogIndex::default(), &ctx(0), None).is_some());
+        // The same words from a station already in the log are a missed RR73.
+        let logged = log_of(&[("W9XYZ", "20m")]);
+        assert_eq!(ch.pick_caller(&s, &logged, &ctx(0), None), None);
     }
 
     #[test]

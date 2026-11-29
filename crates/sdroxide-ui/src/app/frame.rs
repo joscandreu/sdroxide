@@ -1629,6 +1629,19 @@ impl SdroxideApp {
             if matches!(c, Command::DigiStopQso | Command::DigiAbortTx) && self.chase.enabled {
                 self.chase_set_enabled(false);
             }
+            // Anything that takes the contact in hand by hand makes it the
+            // operator's: the engine stops treating it as the chase's
+            // (`QsoMachine::operator_acted`), so the screen must too, or SKIP
+            // would cut the operator's own contact.
+            if matches!(
+                c,
+                Command::DigiStartQso { .. }
+                    | Command::DigiCallCq
+                    | Command::DigiSetStep(_)
+                    | Command::DigiSendText(_)
+            ) {
+                self.chase_operator_took_over();
+            }
             if let Command::TestPictureUpload(_) = &c {
                 self.picup_test_pending = Some(crate::time::now_unix_f64());
                 self.picup_test = None;

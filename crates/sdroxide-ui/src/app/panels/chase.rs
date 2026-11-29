@@ -55,6 +55,9 @@ pub(in crate::app) struct ChaseSent {
     caller: bool,
     band: String,
     sent_s: f64,
+    /// How many periods the station was heard in: what the readout says once
+    /// the station has taken the command up.
+    heard: u8,
 }
 
 /// True when the sequencer holds only a contact the chase started, with
@@ -69,7 +72,19 @@ pub(in crate::app) fn chase_unanswered(s: &DigiStatus, chased: Option<&str>) -> 
         && !s.config.my_call.trim().is_empty()
         && matches!(s.step, QsoStep::TxGrid | QsoStep::WaitCq)
         && s.qso.as_ref().is_none_or(|q| q.rpt_rcvd.is_none())
+        && !replied(s)
         && chased.is_some_and(|c| s.dx_call.as_deref().is_some_and(|d| d.eq_ignore_ascii_case(c)))
+}
+
+/// True when the station in hand has sent something in this exchange. The
+/// engine tells an answered contact by what it received — a report or, in a
+/// contest, an exchange — and the status carries only the report, so the
+/// transcript says the rest: any line of theirs but their CQ, which is what
+/// we were waiting for and answered nothing.
+fn replied(s: &DigiStatus) -> bool {
+    s.transcript
+        .iter()
+        .any(|l| !l.tx && !l.overheard && !l.done && !l.text.trim_start().starts_with("CQ"))
 }
 
 /// True when the contact in hand is the one the chase last started, `chased`,
@@ -112,7 +127,13 @@ impl SdroxideApp {
         // A command still on its way counts as the contact it asked for: the
         // status in hand predates it.
         let free = sequencer_free(&st) && pending.is_none();
-        let may_call = can_tx && free;
+        // A window the system is not drawing is woken late with a backlog of
+        // slots. What was heard then may be long gone, and the reply period is
+        // worked out from when it was heard, so such a batch only counts: it
+        // is not acted on.
+        let slot_s = st.mode.slot_timing().map_or(15.0, |t| t.slot_s);
+        let fresh = crate::time::now_unix_f64() - now as f64 <= 3.0 * slot_s + 5.0;
+        let may_call = can_tx && free && fresh;
         // Not `free` alone: a call to us arrives in the slot we answer in, so
         // while we are calling a station in that same period the batch lands
         // with our burst on the air, every time. Only a chase that *called*
@@ -123,7 +144,7 @@ impl SdroxideApp {
             Some(caller) => !caller,
             None => chase_unanswered(&st, calling),
         };
-        let may_answer = can_tx && (free || unanswered);
+        let may_answer = can_tx && fresh && (free || unanswered);
         let log = self.log_index();
         // The contest the sequencer will really run: EU VHF only with the
         // six-character locator its exchange needs (`QsoMachine::contest`).
@@ -150,13 +171,19 @@ impl SdroxideApp {
             // Marked as tried only once the station takes it up (see
             // `chase_on_status`): a command it refuses — the status here was
             // a step behind — must not leave a station that called us resting.
+            // A caller sent while a call is still waiting to be seen taken up
+            // replaces it in the station, which counted the call as made; the
+            // screen would otherwise forget it and call the station again.
+            if let Some(old) = self.chase_pending.take_if(|o| !o.caller && is_caller) {
+                self.chaser.mark_tried(&old.call, &old.band, crate::time::now_unix());
+            }
             self.chase_pending = Some(ChaseSent {
                 call: p.call.clone(),
                 caller: is_caller,
                 band: band.to_string(),
                 sent_s: crate::time::now_unix_f64(),
+                heard: p.heard,
             });
-            self.chase_last = Some((p.call.clone(), p.heard));
             self.ctrl.send(Command::DigiChaseQso {
                 from: p.call,
                 grid: p.grid,
@@ -179,6 +206,7 @@ impl SdroxideApp {
         };
         if let Some(p) = self.chase_pending.take_if(|p| holds(&p.call)) {
             self.chaser.mark_tried(&p.call, &p.band, crate::time::now_unix());
+            self.chase_last = Some((p.call.clone(), p.heard));
             self.chase_own = Some((p.call, p.caller));
             return;
         }
@@ -189,6 +217,18 @@ impl SdroxideApp {
         {
             self.chase_own = None;
         }
+    }
+
+    /// The operator took the contact in hand by hand — answered a station,
+    /// called CQ, picked a message or sent text. The engine stops treating it
+    /// as the chase's (`QsoMachine::operator_acted`); so does the screen, or
+    /// SKIP would cut the operator's own contact and a caller would be sent
+    /// for a contact the engine will not give up. A chase command still on
+    /// its way is dropped too: the engine either refuses it, or took it up
+    /// before the operator did.
+    pub(in crate::app) fn chase_operator_took_over(&mut self) {
+        self.chase_own = None;
+        self.chase_pending = None;
     }
 
     /// Drop the chased contact in hand and let the chase move on. The station
@@ -261,6 +301,23 @@ impl SdroxideApp {
             .clicked()
         {
             self.show_chase_settings = !self.show_chase_settings;
+            if self.show_chase_settings {
+                self.chase_reload_options();
+            }
+        }
+    }
+
+    /// Take the options another tab may have changed since this one read
+    /// them, so the options window opens on the shared ones and saving it
+    /// does not put old values back. Whether chase is on stays this tab's.
+    fn chase_reload_options(&mut self) {
+        #[cfg(not(target_arch = "wasm32"))]
+        if !self.chase_save_due {
+            let enabled = self.chase.enabled;
+            self.chase = sdroxide_config::load_chase_settings();
+            self.chase.enabled = enabled;
+            self.chase_watch_text = self.chase.watch.join(", ");
+            self.chase_ignore_text = self.chase.ignore.join(", ");
         }
     }
 
@@ -449,7 +506,15 @@ impl SdroxideApp {
                 ui.label(RichText::new(tr!("chase-safety-note")).weak().size(11.0));
             });
         if self.chase != before {
+            self.chase_save_due = true;
+        }
+        // Not while a number is being dragged or a list typed: that is one
+        // change, not one per frame, and the file is read and written whole.
+        // Closing the window writes whatever is still waiting.
+        let editing = ctx.input(|i| i.pointer.any_down()) || ctx.memory(|m| m.focused().is_some());
+        if self.chase_save_due && (!editing || !open) {
             persist_chase_settings(&self.chase);
+            self.chase_save_due = false;
         }
         self.show_chase_settings = open;
     }
@@ -504,6 +569,24 @@ mod tests {
         s.dx_call = Some("JA1XYZ".into());
         assert!(chase_unanswered(&s, Some("JA1XYZ")));
         s.tx_watchdog = true;
+        assert!(!chase_unanswered(&s, Some("JA1XYZ")));
+    }
+
+    #[test]
+    fn a_contact_the_station_has_answered_is_not_unanswered() {
+        use sdroxide_types::TranscriptLine;
+        let mut s = status(QsoStep::TxGrid);
+        s.dx_call = Some("JA1XYZ".into());
+        s.transcript = vec![
+            TranscriptLine::note("chase: calling JA1XYZ"),
+            TranscriptLine::sent("JA1XYZ EA4ABC IN80"),
+        ];
+        assert!(chase_unanswered(&s, Some("JA1XYZ")));
+        // Their CQ is what a held contact waits for: nothing was exchanged.
+        s.transcript.insert(1, TranscriptLine::rcvd("CQ JA1XYZ PM95"));
+        assert!(chase_unanswered(&s, Some("JA1XYZ")));
+        // A contest exchange carries no report in the status, only a line.
+        s.transcript.push(TranscriptLine::rcvd("EA4ABC JA1XYZ R 2A EMA"));
         assert!(!chase_unanswered(&s, Some("JA1XYZ")));
     }
 

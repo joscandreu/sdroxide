@@ -20,8 +20,9 @@ const CONFIRM_S: i64 = 300;
 /// while we were busy elsewhere, short enough never to speak for a stale one.
 const RECENT_CALL_S: i64 = 300;
 /// A chased contact that starts within this long of our last transmission
-/// carries on the transmit watchdog's running clock; one that starts after a
-/// longer silence opens a fresh one. See [`QsoMachine::chase_start`].
+/// carries on the transmit watchdog's running clock unchanged; one that starts
+/// after a longer silence carries it on too, but without the idle time, so the
+/// clock only ever counts time spent calling. See [`QsoMachine::chase_start`].
 const CHASE_QUIET_S: i64 = 120;
 
 /// The payload half of a message (`<to> <from> PAYLOAD`).
@@ -568,9 +569,13 @@ impl QsoMachine {
     /// transmitting without anybody answering, and a chase that reset it would
     /// let an unattended station chase into a dead band for ever. So a chase
     /// that follows straight on from the last transmission keeps the watchdog's
-    /// running clock; only one starting after [`CHASE_QUIET_S`] of silence opens
-    /// a fresh one, since the time spent idle was not time spent calling. The
-    /// unanswered-call count restarts either way: that one is per station.
+    /// running clock. One starting after [`CHASE_QUIET_S`] of silence keeps it
+    /// too, minus the idle time, since that was not time spent calling: the
+    /// clock is moved on by the silence rather than reset. Resetting it would
+    /// let a band that offers a new station every few minutes keep an
+    /// unattended station transmitting for ever, because every chase would
+    /// start from nothing. Only a reply, or the operator, restarts the clock.
+    /// The unanswered-call count restarts either way: that one is per station.
     ///
     /// A station that called us is different: somebody on the air answered,
     /// which is progress as much as a reply in a contact is, so answering them
@@ -594,9 +599,14 @@ impl QsoMachine {
         }
         let left =
             self.chase_unanswered().then(|| self.dx.as_ref().map(|d| d.call.clone())).flatten();
-        let quiet = self.last_tx_utc == 0 || now_utc - self.last_tx_utc > CHASE_QUIET_S;
-        let clock =
-            if caller || quiet || self.progress_utc == 0 { now_utc } else { self.progress_utc };
+        let clock = if caller || self.progress_utc == 0 || self.last_tx_utc == 0 {
+            now_utc
+        } else if now_utc - self.last_tx_utc > CHASE_QUIET_S {
+            // Skip over the silence, not the calling that came before it.
+            (self.progress_utc + (now_utc - self.last_tx_utc)).min(now_utc)
+        } else {
+            self.progress_utc
+        };
         let call = from.clone();
         self.start_qso(from, grid, snr, wait_for_cq, now_utc);
         self.progress_utc = clock;
@@ -2012,7 +2022,7 @@ mod tests {
     }
 
     #[test]
-    fn a_chase_after_a_quiet_spell_starts_the_clock_afresh() {
+    fn a_chase_after_a_quiet_spell_does_not_count_the_idle_time() {
         let mut q = QsoMachine::new(Mode::Ft8, cfg());
         assert!(q.chase_start("JA1XYZ".into(), None, -12, false, false, 0, 100));
         q.tick(100);
@@ -2023,6 +2033,36 @@ mod tests {
         assert!(q.chase_start("VK2ABC".into(), None, -15, false, false, 0, later));
         assert!(!q.tick(later + 60));
         assert!(!q.tx_watchdog());
+    }
+
+    #[test]
+    fn chasing_in_bursts_cannot_outrun_the_watchdog() {
+        // A band that offers a new station every few minutes: each chase calls
+        // for two minutes, then waits for the next. The time spent calling adds
+        // up even though no single chase is long.
+        let mut q = QsoMachine::new(Mode::Ft8, cfg());
+        let mut t = 100;
+        assert!(q.chase_start("JA1XYZ".into(), None, -12, false, false, 0, t));
+        q.tick(t);
+        let mut tripped = false;
+        for n in 0..10 {
+            for k in 1..=4 {
+                q.note_tx_sent(t + k * 30);
+            }
+            q.stop();
+            // Two and a half quiet minutes before the next station.
+            t += 4 * 30 + 150;
+            if !q.chase_start(format!("VK2AB{n}"), None, -15, false, false, 0, t) {
+                tripped = true;
+                break;
+            }
+            if q.tick(t + 1) {
+                tripped = true;
+                break;
+            }
+        }
+        assert!(tripped, "ten bursts of unanswered chasing must trip the watchdog");
+        assert!(q.tx_watchdog());
     }
 
     #[test]

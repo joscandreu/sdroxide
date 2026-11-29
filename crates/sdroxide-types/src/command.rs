@@ -1303,17 +1303,6 @@ pub enum Command {
     /// Ask which recordings the station has. A question, answered once with a
     /// [`crate::RecordingListing`] — the files live where the engine runs, which
     /// for a browser is not where the window is.
-    /// * It is **refused unless the sequencer is free** — idle, or a finished
-    ///   contact only waiting out its re-send window — and nothing is queued.
-    ///   The operator's own contact, CQ run or queue is never interrupted, and
-    ///   two screens chasing at once cannot pull the sequencer between them.
-    /// * It is **not an operator action**. A hand-started contact takes the
-    ///   transmit watchdog down; a chased one must not, or an unattended
-    ///   station chasing into a band nobody answers would never be stopped.
-    ///   It is refused outright while the watchdog is up.
-    /// * A station that **called us** (`caller`) may also take the place of a
-    ///   chased contact that station has not answered yet — never of the
-    ///   operator's own, nor of a chased one already under way.
     ///
     /// Appended last, for the usual reason.
     ListRecordings,
@@ -1369,16 +1358,27 @@ pub enum Command {
     /// switch. Appended for the usual reason.
     SetPa(bool),
 
-    /// Start a contact selected by FT8 chase. Chased contacts are refused
-    /// unless the sequencer is free, and do not reset the transmit watchdog.
-    /// Appended because postcard encodes variants by position.
+    /// Start a contact selected by FT8 chase. Appended because postcard
+    /// encodes variants by position.
+    /// * It is **refused unless the sequencer is free** — idle, or a finished
+    ///   contact only waiting out its re-send window — and nothing is queued.
+    ///   The operator's own contact, CQ run or queue is never interrupted, and
+    ///   two screens chasing at once cannot pull the sequencer between them.
+    /// * It is **not an operator action**. A hand-started contact takes the
+    ///   transmit watchdog down; a chased one must not, or an unattended
+    ///   station chasing into a band nobody answers would never be stopped.
+    ///   It is refused outright while the watchdog is up.
+    /// * A station that **called us** (`caller`) may also take the place of a
+    ///   chased contact that station has not answered yet — never of the
+    ///   operator's own, nor of a chased one already under way.
     DigiChaseQso {
         from: String,
         grid: Option<String>,
         snr: i16,
         audio_hz: f32,
         wait_for_cq: bool,
-        /// They called us: see above.
+        /// They called us: answer the station that called, rather than call
+        /// one heard. See the rules above for when that is allowed.
         caller: bool,
         /// Give up after this many calls with no reply, or sooner if the
         /// station's own unanswered-call count says so; 0 leaves it to that.

@@ -385,6 +385,10 @@ pub struct SdroxideApp {
     /// was to answer a station that called us.
     chase_own: Option<(String, bool)>,
     show_chase_settings: bool,
+    /// The chase options changed on screen and are not on disk yet: written
+    /// once the pointer is up and no field is being typed in, not on every
+    /// frame of a drag or every keystroke.
+    chase_save_due: bool,
     /// The watch and never-answer lists as the operator typed them.
     chase_watch_text: String,
     chase_ignore_text: String,
@@ -1778,6 +1782,7 @@ impl SdroxideApp {
             chase_pending: None,
             chase_own: None,
             show_chase_settings: false,
+            chase_save_due: false,
             radio_cfg: None,
             div_lender: None,
             converter_edit_hz: None,
